@@ -3,66 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101411">
-<title>componentes.com — banco de pruebas</title>
+<title>componentes.com — Busca y compara</title>
 <style>
-:root{--bg:#101411;--panel:#171c18;--panel2:#1d241f;--line:#303a33;--ink:#f1f0e7;--muted:#a1aaa1;--soft:#707a71;--lime:#c6f36a;--orange:#f4a35e;--red:#ff796c;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--display:Georgia,'Times New Roman',serif;--sans:'Trebuchet MS',Verdana,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;background-image:radial-gradient(ellipse at 76% 2%,rgba(198,243,106,.07),transparent 32%),linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px);background-size:auto,100% 28px}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.wrap{max-width:1240px;width:calc(100% - 64px);margin:auto}.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.07em;font-size:22px}.brand-mark{width:31px;height:31px;border:1px solid var(--lime);color:var(--lime);display:grid;place-items:center;font:700 12px var(--mono);transform:rotate(-8deg)}.brand span:last-child{color:var(--lime)}.nav{display:flex;gap:27px;font-size:12px;color:var(--muted);align-items:center}.nav a:hover{color:var(--lime)}.nav-index{font:10px var(--mono);color:var(--soft);margin-right:5px}.top-note{font:10px var(--mono);letter-spacing:.12em;color:var(--lime);border:1px solid #4a5943;padding:7px 10px;text-transform:uppercase}.hero{padding:66px 0 44px;display:grid;grid-template-columns:1.5fr .75fr;gap:60px;align-items:end}.eyebrow,.section-kicker{font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--lime)}.hero h1{font:clamp(50px,8vw,92px)/.94 var(--display);letter-spacing:-.065em;margin:17px 0 20px;max-width:760px}.hero h1 em{color:var(--lime);font-weight:400}.hero-desc{color:#bac2b9;max-width:520px;font-size:15px;line-height:1.75;margin:0}.hero-aside{border-left:1px solid var(--line);padding:9px 0 8px 22px;color:var(--muted);font-size:12px}.hero-aside .big{display:block;color:var(--ink);font:36px var(--display);margin:8px 0}.hero-aside .big b{color:var(--lime);font-weight:400}.warning{margin:0 0 36px;display:flex;align-items:flex-start;gap:12px;border:1px solid #66513a;background:rgba(244,163,94,.075);padding:14px 17px;color:#eacaaa;font-size:12px;line-height:1.55}.warning-mark{color:var(--orange);font:18px var(--mono)}.warning strong{color:#ffe1c3}.controls{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.searchbox{position:relative;flex:1;min-width:230px}.searchbox:before{content:'⌕';position:absolute;left:13px;top:5px;color:var(--lime);font-size:24px}.searchbox input{width:100%;height:42px;padding:0 14px 0 42px;background:#171c18;color:var(--ink);border:1px solid var(--line);outline:0}.searchbox input:focus,select:focus{border-color:var(--lime)}select{height:42px;color:var(--ink);background:#171c18;border:1px solid var(--line);padding:0 30px 0 12px;outline:0;min-width:152px;font-size:12px}.filters{display:flex;gap:6px;flex-wrap:wrap}.filter{padding:9px 12px;border:1px solid var(--line);background:transparent;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em}.filter.active,.filter:hover{border-color:var(--lime);color:var(--lime);background:rgba(198,243,106,.06)}.resultline{padding:23px 0 13px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em}.resultline strong{color:var(--ink);font-weight:400}.resultline .fake{color:var(--orange)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-bottom:38px}.card{background:linear-gradient(145deg,#1a201b,#151a16);border:1px solid var(--line);position:relative;min-width:0;transition:border-color .2s,transform .2s;overflow:hidden}.card:hover{border-color:#657258;transform:translateY(-2px)}.card.selected{border-color:var(--lime);box-shadow:inset 0 0 0 1px rgba(198,243,106,.12)}.card-top{display:flex;justify-content:space-between;align-items:center;padding:15px 16px 0}.tag{font:10px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--lime);background:rgba(198,243,106,.08);padding:5px 8px}.rank{font:10px var(--mono);color:var(--muted)}.art{height:156px;position:relative;display:grid;place-items:center;background:radial-gradient(ellipse,rgba(198,243,106,.08),transparent 61%);margin:0 12px}.art:before,.art:after{content:'';position:absolute;border:1px solid rgba(198,243,106,.13);border-radius:50%;width:125px;height:125px}.art:after{width:158px;height:158px;border-style:dashed;border-color:rgba(255,255,255,.09);animation:turn 42s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.chip{width:89px;height:89px;position:relative;z-index:1;display:grid;place-items:center;color:var(--lime);background:linear-gradient(135deg,#252e25,#111612);border:1px solid #68775b;box-shadow:0 10px 30px #0008;font:11px var(--mono);text-align:center}.chip:before{content:'';position:absolute;inset:-8px;border:1px solid #657258;z-index:-1;transform:rotate(45deg)}.chip.gpu{width:127px;height:57px;border-radius:3px}.chip.gpu:before{inset:-7px;transform:none}.chip.ram{height:30px;width:125px;border-radius:2px}.chip.ram:before{inset:-6px 0;transform:none}.chip.ssd{width:80px;height:106px;border-radius:4px}.chip.ssd:before{inset:-6px;transform:none}.perf-stamp{position:absolute;bottom:6px;right:8px;font:9px var(--mono);color:var(--soft);letter-spacing:.1em}.card-body{padding:5px 18px 18px}.maker{font:10px var(--mono);color:var(--soft);letter-spacing:.12em;text-transform:uppercase}.card h2{font:23px/1.05 var(--display);letter-spacing:-.035em;margin:5px 0 8px;min-height:49px}.summary{color:var(--muted);font-size:12px;min-height:35px;margin:0 0 13px}.specs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:13px}.spec{padding-right:7px}.spec+.spec{border-left:1px solid var(--line);padding-left:10px}.spec label{display:block;font:9px var(--mono);color:var(--soft);text-transform:uppercase;letter-spacing:.06em}.spec b{font:13px var(--mono);display:block;margin-top:4px}.scoreline{display:flex;align-items:center;gap:8px;margin:0 0 15px}.scorelabel{font:9px var(--mono);color:var(--soft);white-space:nowrap}.scorebar{height:4px;background:#313a32;flex:1}.scorebar i{height:100%;display:block;background:var(--lime)}.score{font:11px var(--mono);color:var(--lime)}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font:21px var(--display);white-space:nowrap}.price small{font:9px var(--mono);color:var(--soft);display:block;margin-top:-2px}.actions{display:flex;gap:6px}.btn{height:34px;padding:0 10px;background:transparent;border:1px solid var(--line);color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.04em;transition:.16s}.btn:hover{border-color:var(--ink);color:var(--ink)}.btn.add{border-color:#5b7044;color:var(--lime)}.btn.add:hover,.btn.add.on{background:var(--lime);color:#11170e;border-color:var(--lime)}.btn:disabled{opacity:.35;cursor:not-allowed}.empty{grid-column:1/-1;text-align:center;padding:65px 20px;border:1px dashed var(--line);color:var(--muted)}.empty strong{display:block;font:24px var(--display);color:var(--ink);margin-bottom:5px}.compare{margin:6px 0 70px;border:1px solid #46533d;background:linear-gradient(110deg,#1b221b,#141a15);display:none}.compare.show{display:block;animation:rise .3s ease}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.compare-head{padding:19px 22px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.compare-head h2{font:25px var(--display);margin:0}.compare-head p{margin:3px 0 0;color:var(--muted);font-size:11px}.compare-count{font:11px var(--mono);color:var(--lime)}.compare-table{padding:18px 22px 22px;display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));gap:12px 16px}.ct-label{color:var(--soft);font:10px var(--mono);text-transform:uppercase;display:flex;align-items:center}.ct-name{color:var(--ink);font-size:12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:7px 0}.ct-name span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.remove{background:none;border:0;color:var(--soft);font-size:18px;padding:0 4px}.remove:hover{color:var(--red)}.barcell{display:flex;align-items:center;gap:7px}.bartrack{height:6px;background:#303a31;flex:1}.bartrack i{display:block;height:100%;background:var(--lime)}.barcell b{font:10px var(--mono);color:var(--lime);min-width:30px;text-align:right}.compare-warning{font:10px var(--mono);color:var(--orange);grid-column:1/-1;padding-top:3px}.footer{border-top:1px solid var(--line);padding:22px 0 33px;display:flex;justify-content:space-between;gap:20px;color:var(--soft);font:10px var(--mono)}.footer strong{color:var(--orange);font-weight:400}.modal{position:fixed;inset:0;background:#070a08d9;z-index:5;display:none;place-items:center;padding:20px;backdrop-filter:blur(5px)}.modal.open{display:grid}.dialog{background:#1b211c;border:1px solid #667455;max-width:520px;width:100%;padding:25px;box-shadow:0 25px 100px #000b;position:relative}.dialog-close{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--muted);font-size:24px}.dialog h2{font:35px/1 var(--display);margin:10px 30px 7px 0}.dialog p{color:var(--muted);font-size:13px}.dialog-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}.dialog-specs div{border:1px solid var(--line);padding:10px}.dialog-specs span{display:block;font:9px var(--mono);text-transform:uppercase;color:var(--soft)}.dialog-specs b{font:14px var(--mono)}.dialog .disclaimer{font:10px var(--mono);color:var(--orange);border-top:1px solid var(--line);padding-top:12px;margin:15px 0 0}
-@media(max-width:940px){.grid{grid-template-columns:repeat(2,1fr)}.hero{gap:25px}.compare-table{grid-template-columns:115px repeat(3,minmax(0,1fr));gap:8px}.nav{gap:15px}}
-@media(max-width:640px){.wrap{width:calc(100% - 34px)}.topbar{height:62px}.nav{display:none}.top-note{font-size:8px;padding:6px}.hero{padding:45px 0 28px;grid-template-columns:1fr;gap:22px}.hero h1{font-size:57px}.hero-aside{border-left:0;border-top:1px solid var(--line);padding:15px 0 0;display:flex;align-items:center;gap:12px}.hero-aside .big{font-size:27px;margin:0}.warning{margin-bottom:24px}.controls{align-items:stretch}.searchbox{flex-basis:100%}.filters{order:3;width:100%}.filter{flex:1}.grid{grid-template-columns:1fr;gap:11px}.card h2{min-height:0}.summary{min-height:0}.art{height:143px}.compare-head{padding:16px;align-items:flex-start}.compare-head h2{font-size:22px}.compare-table{padding:12px;grid-template-columns:75px repeat(3,minmax(75px,1fr));overflow:auto}.ct-label{font-size:8px}.ct-name{font-size:10px}.barcell{gap:4px}.barcell b{font-size:8px;min-width:24px}.footer{flex-direction:column}.resultline{font-size:9px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  :root {
+    color-scheme: dark;
+    --bg:#111318; --card:#1b1f27; --line:#303642;
+    --text:#f3f4f6; --muted:#a1a8b5; --blue:#4f8cff;
+    --purple:#8b5cf6; --green:#c5f36b;
+  }
+  * { box-sizing:border-box }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;
+  }
+  main { width:min(900px,100%); margin:auto; padding:24px 16px 60px }
+  header { padding:18px 0 28px; border-bottom:1px solid var(--line) }
+  .brand { color:var(--green); font-size:13px; letter-spacing:.16em; text-transform:uppercase }
+  h1 { font-size:clamp(30px,7vw,52px); line-height:1.05; margin:14px 0 }
+  h2 { font-size:22px; margin:0 0 5px }
+  p { color:var(--muted); margin:5px 0 18px }
+  section { margin-top:26px; padding:20px; background:var(--card);
+    border:1px solid var(--line); border-radius:16px }
+  .search { display:flex; gap:9px }
+  input {
+    min-width:0; flex:1; padding:13px 14px; border-radius:10px;
+    border:1px solid var(--line); background:#11141a; color:var(--text);
+    font:inherit; outline:none;
+  }
+  input:focus { border-color:var(--blue) }
+  button {
+    border:0; border-radius:10px; padding:12px 15px; cursor:pointer;
+    background:var(--green); color:#15180f; font:700 14px system-ui;
+  }
+  button.secondary { background:#293141; color:var(--text); border:1px solid var(--line) }
+  .results { display:grid; gap:10px; margin-top:14px }
+  .item { display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:14px; background:#141820; border:1px solid var(--line); border-radius:12px }
+  .item strong { display:block }
+  .meta { color:var(--muted); font-size:13px }
+  .price { color:var(--green); font-weight:700; white-space:nowrap }
+  .empty { color:var(--muted); padding:10px 0 }
+  .compare-list { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 }
+  .chip { background:#242a35; border:1px solid var(--line); border-radius:999px;
+    padding:7px 10px; font-size:13px }
+  .chip button { padding:0 0 0 7px; background:none; color:#ff9b9b }
+  .table-wrap { overflow-x:auto; margin-top:16px }
+  table { border-collapse:collapse; width:100%; min-width:520px; font-size:14px }
+  th,td { text-align:left; padding:12px; border-bottom:1px solid var(--line) }
+  th { color:var(--green) }
+  td:first-child { color:var(--muted) }
+  .notice { font-size:12px; margin-top:22px }
+  @media(max-width:520px) {
+    main { padding:16px 12px 40px }
+    section { padding:16px }
+    .search { flex-direction:column }
+    .search button { width:100% }
+    .item { align-items:flex-start }
+  }
 </style>
 </head>
 <body>
-<header class="wrap topbar">
-  <a class="brand" href="#inicio" aria-label="componentes punto com, inicio"><span class="brand-mark">C/</span><span>componentes<span>.com</span></span></a>
-  <nav class="nav" aria-label="Navegación principal"><a href="#catalogo"><span class="nav-index">01</span>Explorar</a><a href="#comparador"><span class="nav-index">02</span>Comparador</a><a href="#nota"><span class="nav-index">03</span>La nota</a></nav>
-  <div class="top-note">Laboratorio · demo</div>
-</header>
-<main id="inicio" class="wrap">
-  <section class="hero" aria-labelledby="headline">
-    <div><div class="eyebrow">Hardware de escritorio / selección de muestra</div><h1 id="headline">Elige piezas.<br><em>Piensa en conjunto.</em></h1><p class="hero-desc">Una mesa de pruebas para explorar componentes de PC, filtrar opciones y comparar especificaciones sin perderse en la hoja técnica.</p></div>
-    <aside class="hero-aside"><span>Catálogo ilustrativo</span><span class="big"><b id="hero-count">08</b> piezas</span><span>· Selección de laboratorio</span></aside>
-  </section>
-  <aside id="nota" class="warning"><span class="warning-mark">!</span><div><strong>Datos de demostración.</strong> Todos los productos, marcas, precios, posiciones de ranking, puntuaciones y métricas de rendimiento de esta página son ficticios e inventados para mostrar la interfaz. No son datos verificados ni precios o disponibilidad en vivo.</div></aside>
-  <section id="catalogo" aria-label="Catálogo de componentes">
-    <div class="controls">
-      <label class="searchbox"><span class="sr-only" style="position:absolute;left:-9999px">Buscar componentes</span><input id="search" type="search" placeholder="Buscar modelo, uso o especificación…" autocomplete="off"></label>
-      <div class="filters" role="group" aria-label="Filtrar por categoría"><button class="filter active" data-filter="todos">Todo</button><button class="filter" data-filter="gpu">GPU</button><button class="filter" data-filter="cpu">CPU</button><button class="filter" data-filter="ram">RAM</button><button class="filter" data-filter="ssd">SSD</button></div>
-      <select id="sort" aria-label="Ordenar productos"><option value="featured">Orden: selección</option><option value="price-low">Precio: menor</option><option value="price-high">Precio: mayor</option><option value="score">Puntuación demo</option></select>
+<main>
+  <header>
+    <div class="brand">componentes.com</div>
+    <h1>Busca. Compara.<br>Elige mejor.</h1>
+    <p>Encuentra componentes de PC y compara sus especificaciones en un solo lugar.</p>
+  </header>
+
+  <section>
+    <h2>Buscar un producto</h2>
+    <p>Busca un componente para consultar su ficha.</p>
+    <div class="search">
+      <input id="productQuery" placeholder="Ej.: Ryzen 9, RTX 5080…" autocomplete="off">
+      <button onclick="searchProduct()">Buscar</button>
     </div>
-    <div class="resultline"><span><strong id="result-count">08</strong> componentes en muestra</span><span class="fake">valores sintéticos / no verificados</span></div>
-    <div id="product-grid" class="grid" aria-live="polite"></div>
+    <div id="productResults" class="results"></div>
   </section>
-  <section id="comparador" class="compare" aria-live="polite" aria-label="Comparador de componentes">
-    <div class="compare-head"><div><h2>Banco de comparación</h2><p>Elige hasta tres componentes de la misma categoría.</p></div><div class="compare-count"><span id="selected-count">0</span> / 3 seleccionados</div></div>
-    <div id="compare-table" class="compare-table"></div>
+
+  <section>
+    <h2>Comparar componentes</h2>
+    <p>Busca y añade hasta tres productos. La comparación aparecerá aquí.</p>
+    <div class="search">
+      <input id="compareQuery" placeholder="Busca un producto para comparar…" autocomplete="off">
+      <button onclick="searchCompare()">Buscar para comparar</button>
+    </div>
+    <div id="compareResults" class="results"></div>
+    <div id="comparison"></div>
   </section>
+
+  <p class="notice">Aviso: los productos, precios y puntuaciones de esta versión son datos ficticios de demostración.</p>
 </main>
-<footer class="wrap footer"><span>componentes.com <strong>— mockup de interfaz, no tienda real.</strong></span><span>TODO DATO ES FICTICIO · SIN PRECIOS EN VIVO</span></footer>
-<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="dialog"><button class="dialog-close" id="close-modal" aria-label="Cerrar detalles">×</button><div class="eyebrow">Ficha de muestra · no verificada</div><div id="modal-content"></div><p class="disclaimer">Ficha de demostración: nombre, características, métricas y precio inventados. No usar para decisiones de compra.</p></div></div>
+
 <script>
-'use strict';
-const products=[
-{id:'gpu-01',type:'gpu',category:'GPU',maker:'Nébula Foundry',name:'Nébula Arcadia 780',summary:'Gráficos para juego fluido y creación ligera.',price:629,priceLabel:'629 €',score:94,rank:'#01 muestra',specs:[['Memoria','16 GB'],['Consumo','245 W'],['Uso','1440p']],detail:'Una tarjeta gráfica conceptual para una torre de alto rendimiento equilibrado. La denominación, memoria, consumo, puntuación y posicionamiento son enteramente ficticios.',metrics:[['Rendimiento demo',91],['Eficiencia demo',78],['Funciones demo',85]],chip:'ARC / 780'},
-{id:'gpu-02',type:'gpu',category:'GPU',maker:'Píxel Forge',name:'Píxel Forge Vanta 680',summary:'Una opción imaginaria para equipos compactos.',price:489,priceLabel:'489 €',score:86,rank:'#02 muestra',specs:[['Memoria','12 GB'],['Consumo','190 W'],['Uso','1440p']],detail:'Modelo ficticio de gama media-alta, pensado aquí para ilustrar filtros y comparación. Sus capacidades no corresponden a un producto real.',metrics:[['Rendimiento demo',80],['Eficiencia demo',88],['Funciones demo',73]],chip:'VANTA / 680'},
-{id:'cpu-01',type:'cpu',category:'CPU',maker:'Nébula Foundry',name:'Nébula Core 8X',summary:'Procesador conceptual para multitarea cotidiana.',price:359,priceLabel:'359 €',score:90,rank:'#01 muestra',specs:[['Núcleos','8 / 16'],['Frecuencia','5,1 GHz'],['TDP','105 W']],detail:'Procesador inventado para esta maqueta. El recuento de núcleos, frecuencia, TDP y toda evaluación son demostrativos, no especificaciones publicadas.',metrics:[['Cómputo demo',88],['Eficiencia demo',81],['Multitarea demo',86]],chip:'CORE / 8X'},
-{id:'cpu-02',type:'cpu',category:'CPU',maker:'Circuito Sur',name:'Circuito Sur Hexa 6',summary:'Diseño de muestra con foco en rendimiento por euro.',price:229,priceLabel:'229 €',score:82,rank:'#02 muestra',specs:[['Núcleos','6 / 12'],['Frecuencia','4,8 GHz'],['TDP','95 W']],detail:'Nombre, precio, frecuencias, número de núcleos y puntuaciones son datos completamente inventados para la interfaz.',metrics:[['Cómputo demo',75],['Eficiencia demo',89],['Multitarea demo',72]],chip:'HEXA / 06'},
-{id:'ram-01',type:'ram',category:'RAM',maker:'Lumen Modules',name:'Lumen DDR5 / 32',summary:'Memoria para una configuración de nueva generación.',price:119,priceLabel:'119 €',score:89,rank:'#01 muestra',specs:[['Capacidad','32 GB'],['Velocidad','6400 MT/s'],['Kit','2 × 16 GB']],detail:'Módulo conceptual con valores de capacidad y velocidad ficticios. No identifica un producto real.',metrics:[['Ancho demo',89],['Latencia demo',81],['Capacidad demo',80]],chip:'LUMEN / 32'},
-{id:'ram-02',type:'ram',category:'RAM',maker:'Píxel Forge',name:'Píxel Forge DDR5 / 64',summary:'Capacidad extra para cargas de trabajo grandes.',price:209,priceLabel:'209 €',score:92,rank:'#02 muestra',specs:[['Capacidad','64 GB'],['Velocidad','6000 MT/s'],['Kit','2 × 32 GB']],detail:'Datos ficticios para enseñar una ficha de memoria y las barras de comparación; no son una referencia comercial.',metrics:[['Ancho demo',83],['Latencia demo',85],['Capacidad demo',96]],chip:'FORGE / 64'},
-{id:'ssd-01',type:'ssd',category:'SSD',maker:'Lumen Modules',name:'Lumen Vector 2T',summary:'Almacenamiento veloz para bibliotecas de juego.',price:159,priceLabel:'159 €',score:91,rank:'#01 muestra',specs:[['Capacidad','2 TB'],['Lectura','7.100 MB/s'],['Formato','M.2']],detail:'Unidad de almacenamiento ficticia. Capacidad, velocidades, precio y puntuación no han sido verificados ni se refieren a una oferta real.',metrics:[['Lectura demo',90],['Escritura demo',84],['Capacidad demo',88]],chip:'VECTOR / 2T'},
-{id:'ssd-02',type:'ssd',category:'SSD',maker:'Circuito Sur',name:'Circuito Sur Marea 1T',summary:'Unidad de muestra para el sistema y aplicaciones.',price:89,priceLabel:'89 €',score:79,rank:'#02 muestra',specs:[['Capacidad','1 TB'],['Lectura','5.200 MB/s'],['Formato','M.2']],detail:'Toda la ficha es ficticia; las velocidades y el precio no describen un SSD real.',metrics:[['Lectura demo',69],['Escritura demo',72],['Capacidad demo',58]],chip:'MAREA / 1T'}
+const products = [
+  {name:"AMD Ryzen 9 9950X", type:"Procesador", specs:"16 núcleos · 32 hilos · hasta 5,7 GHz", score:"98/100", price:"649 €"},
+  {name:"AMD Ryzen 7 9800X3D", type:"Procesador", specs:"8 núcleos · 16 hilos · hasta 5,2 GHz", score:"96/100", price:"479 €"},
+  {name:"Intel Core Ultra 9 285K", type:"Procesador", specs:"24 núcleos · hasta 5,7 GHz", score:"94/100", price:"589 €"},
+  {name:"NVIDIA GeForce RTX 5090", type:"Tarjeta gráfica", specs:"32 GB · arquitectura Blackwell", score:"100/100", price:"1.999 €"},
+  {name:"NVIDIA GeForce RTX 5080", type:"Tarjeta gráfica", specs:"16 GB · arquitectura Blackwell", score:"93/100", price:"1.199 €"},
+  {name:"AMD Radeon RX 9070 XT", type:"Tarjeta gráfica", specs:"16 GB · arquitectura RDNA 4", score:"90/100", price:"699 €"},
+  {name:"Corsair Vengeance DDR5 32 GB", type:"Memoria RAM", specs:"2 × 16 GB · DDR5 · 6000 MT/s", score:"—", price:"119 €"},
+  {name:"Samsung 990 PRO 2 TB", type:"Almacenamiento", specs:"SSD NVMe · PCIe 4.0", score:"—", price:"169 €"}
 ];
-let filter='todos', query='', sortMode='featured', selected=[];
-const grid=document.getElementById('product-grid');
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function visibleProducts(){let list=products.filter(p=>(filter==='todos'||p.type===filter)&&(!query||[p.name,p.maker,p.summary,p.category,...p.specs.flat()].join(' ').toLowerCase().includes(query)));if(sortMode==='price-low')list.sort((a,b)=>a.price-b.price);else if(sortMode==='price-high')list.sort((a,b)=>b.price-a.price);else if(sortMode==='score')list.sort((a,b)=>b.score-a.score);return list}
-function render(){const list=visibleProducts();document.getElementById('result-count').textContent=String(list.length).padStart(2,'0');if(!list.length){grid.innerHTML='<div class="empty"><strong>No encontramos esa pieza.</strong>Prueba con otra búsqueda o categoría.</div>';return}grid.innerHTML=list.map(p=>{const chosen=selected.includes(p.id);const blocked=selected.length>=3&&!chosen;return `<article class="card ${chosen?'selected':''}" data-id="${p.id}"><div class="card-top"><span class="tag">${p.category} · demo</span><span class="rank">${p.rank}</span></div><div class="art"><div class="chip ${p.type}">${safe(p.chip)}</div><span class="perf-stamp">PUNTUACIÓN FICTICIA</span></div><div class="card-body"><div class="maker">${safe(p.maker)}</div><h2>${safe(p.name)}</h2><p class="summary">${safe(p.summary)}</p><div class="specs">${p.specs.map(s=>`<div class="spec"><label>${safe(s[0])}</label><b>${safe(s[1])}</b></div>`).join('')}</div><div class="scoreline"><span class="scorelabel">ÍNDICE DEMO</span><span class="scorebar"><i style="width:${p.score}%"></i></span><span class="score">${p.score}/100</span></div><div class="card-foot"><div class="price">${p.priceLabel}<small>precio ficticio</small></div><div class="actions"><button class="btn" data-detail="${p.id}">Detalles</button><button class="btn add ${chosen?'on':''}" data-toggle="${p.id}" ${blocked?'disabled':''}>${chosen?'✓ Añadido':blocked?'Máx. 3':'+ Comparar'}</button></div></div></div></article>`}).join('')}
-function renderCompare(){const box=document.getElementById('comparador'), table=document.getElementById('compare-table');document.getElementById('selected-count').textContent=selected.length;box.classList.toggle('show',selected.length>0);if(!selected.length){table.innerHTML='';return}const items=selected.map(id=>products.find(p=>p.id===id));let html='<div class="ct-label">Pieza</div>';items.forEach(p=>html+=`<div class="ct-name"><span>${safe(p.name)}</span><button class="remove" data-remove="${p.id}" aria-label="Quitar ${safe(p.name)}">×</button></div>`);for(let i=items.length;i<3;i++)html+='<div class="ct-name" style="color:#687168">— espacio libre —</div>';html+='<div class="ct-label">Precio ficticio</div>';items.forEach(p=>html+=`<div class="ct-name">${p.priceLabel}</div>`);for(let i=items.length;i<3;i++)html+='<div class="ct-name">—</div>';const metricNames=items[0].metrics.map(m=>m[0]);metricNames.forEach((name,idx)=>{html+=`<div class="ct-label">${safe(name)}</div>`;items.forEach(p=>{const val=p.metrics[idx][1];html+=`<div class="barcell"><span class="bartrack"><i style="width:${val}%"></i></span><b>${val}</b></div>`});for(let i=items.length;i<3;i++)html+='<div class="barcell">—</div>'});html+='<div class="compare-warning">Barras y valores sintéticos solo comparables dentro de la misma categoría.</div>';table.innerHTML=html;}
-function toggle(id){const p=products.find(x=>x.id===id);if(selected.includes(id))selected=selected.filter(x=>x!==id);else{if(selected.length>=3){return}if(selected.length&&products.find(x=>x.id===selected[0]).type!==p.type){alert('Para que la comparación tenga sentido, elige piezas de la misma categoría. Quita la selección actual para cambiar de categoría.');return}selected.push(id)}render();renderCompare()}
-function details(id){const p=products.find(x=>x.id===id);document.getElementById('modal-content').innerHTML=`<span class="tag">${p.category} · muestra ficticia</span><h2 id="modal-title">${safe(p.name)}</h2><div class="maker">${safe(p.maker)} · ${p.rank}</div><p>${safe(p.detail)}</p><div class="dialog-specs">${p.specs.map(s=>`<div><span>${safe(s[0])}</span><b>${safe(s[1])}</b></div>`).join('')}<div><span>Precio demo</span><b>${p.priceLabel}</b></div><div><span>Puntuación demo</span><b>${p.score}/100</b></div></div>`;document.getElementById('modal').classList.add('open');document.getElementById('close-modal').focus()}
-document.querySelector('.filters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()});document.getElementById('search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});document.getElementById('sort').addEventListener('change',e=>{sortMode=e.target.value;render()});grid.addEventListener('click',e=>{const t=e.target.closest('[data-toggle]'),d=e.target.closest('[data-detail]');if(t)toggle(t.dataset.toggle);if(d)details(d.dataset.detail)});document.getElementById('compare-table').addEventListener('click',e=>{const r=e.target.closest('[data-remove]');if(r)toggle(r.dataset.remove)});document.getElementById('close-modal').addEventListener('click',()=>document.getElementById('modal').classList.remove('open'));document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('open')});
-render();
+let selected = [];
+
+function renderResults(query, target, forCompare) {
+  const box = document.getElementById(target);
+  const q = query.trim().toLowerCase();
+  if (!q) { box.innerHTML = ""; return; }
+  const found = products.filter(p => (p.name + " " + p.type).toLowerCase().includes(q));
+  if (!found.length) { box.innerHTML = '<div class="empty">No se encontraron productos. Prueba otra búsqueda.</div>'; return; }
+  box.innerHTML = found.map(p => {
+    const action = forCompare
+      ? `<button onclick="addProduct('${p.name}')">${selected.includes(p.name) ? "Añadido" : "Añadir"}</button>`
+      : `<button class="secondary" onclick="showDetails('${p.name}')">Ver ficha</button>`;
+    return `<div class="item"><div><strong>${p.name}</strong><span class="meta">${p.type} · ${p.specs}</span></div><div style="text-align:right"><div class="price">${p.price}</div>${action}</div></div>`;
+  }).join("");
+}
+function searchProduct() {
+  renderResults(document.getElementById("productQuery").value, "productResults", false);
+}
+function searchCompare() {
+  renderResults(document.getElementById("compareQuery").value, "compareResults", true);
+}
+function showDetails(name) {
+  const p = products.find(x => x.name === name);
+  document.getElementById("productResults").innerHTML =
+    `<div class="item"><div><strong>${p.name}</strong><span class="meta">${p.type} · ${p.specs} · Rendimiento de demostración: ${p.score}</span></div><span class="price">${p.price}</span></div>`;
+}
+function addProduct(name) {
+  if (selected.includes(name)) return;
+  if (selected.length >= 3) { alert("Puedes comparar hasta tres componentes."); return; }
+  selected.push(name);
+  searchCompare();
+  renderComparison();
+}
+function removeProduct(name) {
+  selected = selected.filter(x => x !== name);
+  searchCompare();
+  renderComparison();
+}
+function renderComparison() {
+  const box = document.getElementById("comparison");
+  if (!selected.length) { box.innerHTML = '<div class="empty">Aún no has añadido componentes.</div>'; return; }
+  const chosen = selected.map(n => products.find(p => p.name === n));
+  box.innerHTML = `
+    <div class="compare-list">${chosen.map(p => `<span class="chip">${p.name}<button aria-label="Quitar ${p.name}" onclick="removeProduct('${p.name}')">×</button></span>`).join("")}</div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Especificación</th>${chosen.map(p => `<th>${p.name}</th>`).join("")}</tr></thead>
+      <tbody>
+        <tr><td>Tipo</td>${chosen.map(p => `<td>${p.type}</td>`).join("")}</tr>
+        <tr><td>Resumen</td>${chosen.map(p => `<td>${p.specs}</td>`).join("")}</tr>
+        <tr><td>Rendimiento</td>${chosen.map(p => `<td>${p.score}</td>`).join("")}</tr>
+        <tr><td>Precio demo</td>${chosen.map(p => `<td>${p.price}</td>`).join("")}</tr>
+      </tbody>
+    </table></div>`;
+}
+document.getElementById("productQuery").addEventListener("keydown", e => { if(e.key==="Enter") searchProduct(); });
+document.getElementById("compareQuery").addEventListener("keydown", e => { if(e.key==="Enter") searchCompare(); });
+renderComparison();
 </script>
 </body>
 </html>
